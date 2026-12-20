@@ -1,0 +1,176 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="hero" id="top">
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <p class="eyebrow">
+        <span class="eyebrow-star" aria-hidden="true">★</span>
+        {{ studio.english_name }}・{{ studio.est_year }}・TAIPEI
+      </p>
+      <h1 class="hero-title">
+        <span class="hero-title-en">IRON ANCHOR</span>
+        <span class="hero-title-zh">{{ studio.name }}</span>
+      </h1>
+      <p class="hero-ribbon">{{ studio.tagline }}</p>
+      <p class="hero-desc">{{ studio.hero_subtitle }}</p>
+
+      <div class="hero-actions">
+        <a href="/works" class="btn btn-primary">VIEW FLASH 探索作品牆</a>
+        <a href="/booking" class="btn btn-outline-light">BOOK NOW 預約諮詢</a>
+      </div>
+
+      <dl class="hero-stats">
+        <div>
+          <dt>FLASH &amp; WORKS</dt>
+          <dd>{{ total_works }}<small>件作品</small></dd>
+        </div>
+        <div>
+          <dt>UP FOR GRABS</dt>
+          <dd class="accent-gold">{{ available_count }}<small>張可認領</small></dd>
+        </div>
+        <div>
+          <dt>RESIDENT CREW</dt>
+          <dd>{{ artists|length }}<small>位刺青師</small></dd>
+        </div>
+      </dl>
+    </div>
+
+    <div class="hero-visual">
+      <div class="hero-poster-frame">
+        <img src="/static/images/hero-flash.svg" alt="IRON ANCHOR 美式傳統刺青主視覺" class="hero-art-img">
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="parlor-marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <span>★ OLD SCHOOL</span>
+    <span>★ NEO-TRADITIONAL</span>
+    <span>★ BLACK &amp; GREY</span>
+    <span>★ CHICANO SCRIPT</span>
+    <span>★ BOLD WILL HOLD</span>
+    <span>★ WALK-INS WELCOME</span>
+    <span>★ OLD SCHOOL</span>
+    <span>★ NEO-TRADITIONAL</span>
+    <span>★ BLACK &amp; GREY</span>
+    <span>★ CHICANO SCRIPT</span>
+    <span>★ BOLD WILL HOLD</span>
+  </div>
+</div>
+
+<section class="section parchment-section">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-title-group">
+        <span class="section-label">★ PARLOR CODE ★</span>
+        <h2 class="section-title">老派鐵則</h2>
+      </div>
+      <p class="section-lead">粗黑輪廓、紮實上色、零妥協衛生標準——做會陪你一輩子的刺青。</p>
+    </div>
+
+    <div class="philosophy-grid">
+      {% for item in studio.philosophy %}
+      <article class="philosophy-card">
+        <span class="philosophy-num">{{ item.num }}</span>
+        <h3 class="philosophy-title">{{ item.title }}</h3>
+        <p class="philosophy-body">{{ item.body }}</p>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section dark-section">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-title-group">
+        <span class="section-label">★ FLASH WALL ★</span>
+        <h2 class="section-title light-title">精選作品與認領圖</h2>
+      </div>
+      <a href="/works" class="text-link light-link">查看全部 {{ total_works }} 張 FLASH →</a>
+    </div>
+
+    <div class="works-grid">
+      {% for work in featured_works %}
+      <article class="work-card">
+        <a href="/works?artist={{ work.artist }}" class="work-card-media-link" aria-label="檢視 {{ work.title }}">
+          <div class="work-media">
+            <img src="{{ work.image }}" alt="{{ work.title }} - {{ work.style }}" loading="lazy">
+            <span class="status-badge {{ work.status_class }}">{{ work.status.replace('認領圖-', '') }}</span>
+          </div>
+        </a>
+        <div class="work-card-body">
+          <div class="work-meta-top">
+            <span class="work-id">{{ work.id }}</span>
+            <span class="work-style-tag">{{ work.style }}・{{ work.color }}</span>
+          </div>
+          <h3 class="work-title">{{ work.title }}</h3>
+          <div class="work-card-foot">
+            <a href="/artists/{{ work.artist }}" class="work-artist-link">
+              <span class="mini-badge" aria-hidden="true">{{ work.artist_seal }}</span>
+              {{ work.artist_name }}
+            </a>
+            <span class="work-placement">{{ work.placement }}</span>
+          </div>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+
+    <div class="section-center-cta">
+      <a href="/works?status=認領圖-可認領" class="btn btn-gold">★ 只看「可認領」Flash 圖稿</a>
+    </div>
+  </div>
+</section>
+
+<section class="section parchment-section">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-title-group">
+        <span class="section-label">★ THE CREW ★</span>
+        <h2 class="section-title">駐店刺青師</h2>
+      </div>
+      <a href="/artists" class="text-link">認識全部刺青師 →</a>
+    </div>
+
+    <div class="artists-grid">
+      {% for artist in artists %}
+      <article class="artist-card">
+        <a href="/artists/{{ artist.slug }}" class="artist-card-link">
+          <div class="artist-portrait-wrap">
+            <img src="{{ artist.portrait }}" alt="{{ artist.name }} 形象徽章" loading="lazy">
+          </div>
+          <div class="artist-card-body">
+            <div class="artist-row">
+              <h3 class="artist-name">{{ artist.name }}</h3>
+              <span class="availability-pill {% if artist.availability_type == 'open' %}is-open{% else %}is-wait{% endif %}">
+                {{ artist.availability }}
+              </span>
+            </div>
+            <p class="artist-romaji">{{ artist.romaji }}</p>
+            <p class="artist-role">{{ artist.role }}</p>
+            <p class="artist-excerpt">{{ artist.short_bio }}</p>
+          </div>
+        </a>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section cta-band">
+  <div class="container cta-band-inner">
+    <div class="cta-band-copy">
+      <span class="cta-kicker">★ READY TO GET INKED? ★</span>
+      <h2>選好你的 Flash 或客製構想了嗎？</h2>
+      <p>{{ studio.booking_note }}</p>
+    </div>
+    <div class="cta-band-actions">
+      <a href="/booking" class="btn btn-primary">填寫預約表單</a>
+      <a href="/works" class="btn btn-outline-light">先逛 Flash 牆</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

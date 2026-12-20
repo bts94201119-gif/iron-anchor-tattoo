@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="page-hero" id="top">
+  <div class="container page-hero-inner">
+    <div>
+      <span class="section-label">★ THE CREW ★</span>
+      <h1 class="page-title">駐店刺青師</h1>
+      <p class="page-subtitle">四位各有所長的老派／新美式／黑灰／Chicano 刺青師，挑一位最對味的風格開始聊。</p>
+    </div>
+    <div class="stamp-pill" aria-hidden="true">4 ARTISTS</div>
+  </div>
+</section>
+
+<section class="section parchment-section">
+  <div class="container">
+    <div class="artists-list-grid">
+      {% for artist in artists %}
+      <article class="artist-feature-card">
+        <div class="artist-feature-media">
+          <img src="{{ artist.portrait }}" alt="{{ artist.name }} 形象徽章" loading="lazy">
+        </div>
+
+        <div class="artist-feature-body">
+          <div class="artist-row">
+            <div>
+              <h2 class="artist-feature-name">{{ artist.name }}</h2>
+              <p class="artist-role">{{ artist.role }}・{{ artist.experience }}</p>
+            </div>
+            <span class="availability-pill {% if artist.availability_type == 'open' %}is-open{% else %}is-wait{% endif %}">
+              {{ artist.availability }}
+            </span>
+          </div>
+
+          <p class="artist-feature-bio">{{ artist.short_bio }}</p>
+
+          <div class="tag-row">
+            {% for style in artist.styles %}
+            <span class="style-chip">{{ style }}</span>
+            {% endfor %}
+            {% for color in artist.colors %}
+            <span class="style-chip is-muted">{{ color }}</span>
+            {% endfor %}
+          </div>
+
+          <dl class="artist-mini-meta">
+            <div>
+              <dt>SCHEDULE</dt>
+              <dd>{{ artist.schedule }}</dd>
+            </div>
+            <div>
+              <dt>MINIMUM</dt>
+              <dd>{{ artist.min_price }}</dd>
+            </div>
+            <div>
+              <dt>FLASH / WORKS</dt>
+              <dd>{{ artist.work_count }} 件（{{ artist.available_count }} 張可認領）</dd>
+            </div>
+          </dl>
+
+          <div class="artist-card-actions">
+            <a href="/artists/{{ artist.slug }}" class="btn btn-dark">查看個人頁與作品</a>
+            <a href="/booking?artist={{ artist.slug }}" class="btn btn-primary">指定預約</a>
+          </div>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" width="600" height="800" role="img">
+  <title>幸運黑桃</title>
+  <defs>
+    <radialGradient id="vignette" cx="50%" cy="48%" r="65%">
+      <stop offset="0%" stop-color="#FBF5E8"/>
+      <stop offset="100%" stop-color="#F2E6D0"/>
+    </radialGradient>
+    <pattern id="halftone" width="12" height="12" patternUnits="userSpaceOnUse">
+      <circle cx="6" cy="6" r="1.1" fill="#11100F" fill-opacity="0.06"/>
+    </pattern>
+  </defs>
+  <rect width="600" height="800" fill="url(#vignette)"/>
+  <rect width="600" height="800" fill="url(#halftone)"/>
+  
+  <rect x="145" y="135" width="310" height="445" rx="22" fill="#FBF5E8" stroke="#11100F" stroke-width="8"/>
+  <rect x="165" y="155" width="270" height="405" rx="14" fill="none" stroke="#11100F" stroke-width="2.5"/>
+  <text x="195" y="218" font-family="Georgia, serif" font-weight="900" font-size="52" fill="#11100F">A</text>
+  <text x="405" y="534" text-anchor="end" font-family="Georgia, serif" font-weight="900" font-size="52" fill="#11100F">A</text>
+  <g transform="translate(300,355)">
+    <path d="M 0 -118 C 36 -55, 112 -22, 108 38 C 104 82, 48 92, 18 62 L 42 122 L -42 122 L -18 62 C -48 92, -104 82, -108 38 C -112 -22, -36 -55, 0 -118 Z" fill="#11100F"/>
+    <path d="M 0 -86 C 18 -40, 56 -14, 52 24" fill="none" stroke="#FBF5E8" stroke-width="4" stroke-linecap="round"/>
+  </g>
+  
+  <rect x="18" y="18" width="564" height="764" fill="none" stroke="#11100F" stroke-width="5"/>
+  <rect x="28" y="28" width="544" height="744" fill="none" stroke="#C82D26" stroke-width="2"/>
+  <polygon points="44,44 50,56 62,56 52,64 56,76 44,68 32,76 36,64 26,56 38,56" fill="#D99B26" stroke="#11100F" stroke-width="2" transform="scale(0.65) translate(22,22)"/>
+  <polygon points="44,44 50,56 62,56 52,64 56,76 44,68 32,76 36,64 26,56 38,56" fill="#D99B26" stroke="#11100F" stroke-width="2" transform="translate(524,14) scale(0.65)"/>
+  
+  <rect x="28" y="728" width="544" height="44" fill="#11100F"/>
+  <text x="44" y="755" font-family="Impact, Arial Black, sans-serif" font-size="16" fill="#D99B26" letter-spacing="2">F-008</text>
+  <text x="556" y="755" text-anchor="end" font-family="Arial Black, sans-serif" font-size="14" fill="#FBF5E8" letter-spacing="2">ACE OF SPADES</text>
+</svg>

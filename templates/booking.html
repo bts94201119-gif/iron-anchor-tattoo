@@ -1,0 +1,166 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="page-hero" id="top">
+  <div class="container page-hero-inner">
+    <div>
+      <span class="section-label">★ APPOINTMENT ★</span>
+      <h1 class="page-title">預約諮詢</h1>
+      <p class="page-subtitle">{{ studio.booking_note }}</p>
+    </div>
+    <div class="stamp-pill" aria-hidden="true">BOOKING</div>
+  </div>
+</section>
+
+<section class="section parchment-section">
+  <div class="container booking-layout">
+    <form
+      class="booking-form"
+      id="bookingForm"
+      data-ig-url="{{ studio.social.instagram_url }}"
+      data-line-url="{{ studio.social.line_url }}"
+      data-studio-name="{{ studio.name }}"
+    >
+      <div class="form-row-2">
+        <div class="form-field">
+          <label for="clientName">稱呼 <span class="req">*</span></label>
+          <input type="text" id="clientName" name="clientName" placeholder="例如：阿傑 / Alex" required>
+        </div>
+        <div class="form-field">
+          <label for="clientContact">聯絡方式（IG 或手機） <span class="req">*</span></label>
+          <input type="text" id="clientContact" name="clientContact" placeholder="例如：@your_ig 或 0912-345-678" required>
+        </div>
+      </div>
+
+      <div class="form-row-2">
+        <div class="form-field">
+          <label for="bookingType">預約類型 <span class="req">*</span></label>
+          <select id="bookingType" name="bookingType" required>
+            <option value="認領圖預約" {% if selected_work and selected_work.status == '認領圖-可認領' %}selected{% endif %}>認領圖（Flash）預約</option>
+            <option value="客製設計討論" {% if not selected_work or selected_work.status != '認領圖-可認領' %}selected{% endif %}>客製圖設計討論</option>
+            <option value="蓋圖／補花臂空隙">蓋圖／補花臂空隙（Filler）</option>
+          </select>
+        </div>
+
+        <div class="form-field">
+          <label for="artistSelect">指定刺青師</label>
+          <select id="artistSelect" name="artistSelect">
+            <option value="不指定（由工作室推薦）">不指定（由工作室推薦）</option>
+            {% for artist in artists %}
+            <option value="{{ artist.name }}（{{ artist.slug }}）" {% if selected_artist == artist.slug %}selected{% endif %}>
+              {{ artist.name }}（{{ artist.availability }}）
+            </option>
+            {% endfor %}
+          </select>
+        </div>
+      </div>
+
+      <div class="form-field">
+        <label for="workSelect">參考作品／Flash 編號（選填）</label>
+        <select id="workSelect" name="workSelect">
+          <option value="">無／客製構想</option>
+          {% for work in works %}
+          <option
+            value="{{ work.id }} {{ work.title }}（{{ work.status }}）"
+            {% if selected_work and selected_work.id == work.id %}selected{% endif %}
+          >
+            {{ work.id }}｜{{ work.title }} — {{ work.artist_name }}（{{ work.status.replace('認領圖-', '') }}）
+          </option>
+          {% endfor %}
+        </select>
+      </div>
+
+      <div class="form-row-2">
+        <div class="form-field">
+          <label for="placement">刺青部位 <span class="req">*</span></label>
+          <select id="placement" name="placement" required>
+            <option value="">請選擇部位</option>
+            {% for item in studio.filters.placements %}
+            <option value="{{ item }}" {% if selected_work and selected_work.placement == item %}selected{% endif %}>{{ item }}</option>
+            {% endfor %}
+            <option value="其他（請於備註說明）">其他（請於備註說明）</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label for="size">預計尺寸（公分） <span class="req">*</span></label>
+          <input
+            type="text"
+            id="size"
+            name="size"
+            placeholder="例如：11 × 16 cm"
+            value="{% if selected_work %}{{ selected_work.size }}{% endif %}"
+            required
+          >
+        </div>
+      </div>
+
+      <div class="form-row-2">
+        <div class="form-field">
+          <label for="colorPref">偏好色調</label>
+          <select id="colorPref" name="colorPref">
+            <option value="彩色" {% if selected_work and selected_work.color == '彩色' %}selected{% endif %}>彩色（經典紅黃藍綠）</option>
+            <option value="黑白" {% if selected_work and selected_work.color == '黑白' %}selected{% endif %}>黑白／美式黑灰</option>
+            <option value="尚不確定">尚不確定，想與師傅討論</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label for="preferredTime">希望時段</label>
+          <input type="text" id="preferredTime" name="preferredTime" placeholder="例如：平日下午／1 月週六">
+        </div>
+      </div>
+
+      <div class="form-field">
+        <label for="notes">想法描述或備註</label>
+        <textarea id="notes" name="notes" rows="4" placeholder="描述你想刺的元素、想搭配絲帶的文字，或是否是第一次刺青…"></textarea>
+      </div>
+
+      <label class="checkbox-field">
+        <input type="checkbox" id="ageConfirm" required>
+        <span>我已年滿 18 歲，並已閱讀工作室預約須知。</span>
+      </label>
+
+      <button type="submit" class="btn btn-primary btn-block">產生預約訊息（複製並前往 IG / LINE）</button>
+    </form>
+
+    <aside class="booking-sidebar">
+      <div class="summary-card is-hidden" id="summaryCard" aria-live="polite">
+        <div class="summary-card-head">
+          <span class="crest-badge" aria-hidden="true">★</span>
+          <div>
+            <h2>預約摘要已產生</h2>
+            <p>複製下方訊息，貼給我們的 IG 或 LINE</p>
+          </div>
+        </div>
+        <pre class="summary-text" id="summaryText"></pre>
+        <button type="button" class="btn btn-dark btn-block" id="copySummaryBtn">一鍵複製預約訊息</button>
+        <p class="copy-feedback" id="copyFeedback" role="status"></p>
+        <div class="social-jump-grid">
+          <a href="{{ studio.social.instagram_url }}" target="_blank" rel="noopener noreferrer" class="btn btn-dark-outline">
+            開啟 Instagram 私訊
+          </a>
+          <a href="{{ studio.social.line_url }}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+            開啟 LINE 官方帳號
+          </a>
+        </div>
+      </div>
+
+      <div class="rules-card">
+        <h2>★ SHOP RULES 預約須知</h2>
+        <ol class="rules-list">
+          {% for rule in studio.booking_rules %}
+          <li>{{ rule }}</li>
+          {% endfor %}
+        </ol>
+        <div class="studio-info-box">
+          <p><strong>OPEN HOURS</strong><br>{{ studio.hours }}</p>
+          <p><strong>LOCATION</strong><br>{{ studio.location }}</p>
+        </div>
+      </div>
+    </aside>
+  </div>
+</section>
+{% endblock %}
+
+{% block extra_scripts %}
+<script src="/static/js/booking.js" defer></script>
+{% endblock %}

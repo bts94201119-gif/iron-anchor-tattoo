@@ -1,0 +1,170 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="artist-detail-hero" id="top">
+  <div class="container artist-detail-grid">
+    <div class="artist-detail-portrait">
+      <img src="{{ artist.portrait }}" alt="{{ artist.name }} 形象徽章">
+    </div>
+
+    <div class="artist-detail-info">
+      <a href="/artists" class="breadcrumb-link">← BACK TO CREW 返回刺青師列表</a>
+      <div class="artist-detail-title-row">
+        <h1>{{ artist.name }}</h1>
+        <span class="availability-pill {% if artist.availability_type == 'open' %}is-open{% else %}is-wait{% endif %}">
+          {{ artist.availability }}
+        </span>
+      </div>
+      <p class="artist-detail-sub">{{ artist.romaji }}｜{{ artist.role }}｜{{ artist.experience }}</p>
+      <p class="artist-detail-bio">{{ artist.bio }}</p>
+
+      <div class="tag-row">
+        {% for style in artist.styles %}
+        <span class="style-chip on-dark">{{ style }}</span>
+        {% endfor %}
+        {% for color in artist.colors %}
+        <span class="style-chip on-dark is-muted">{{ color }}</span>
+        {% endfor %}
+      </div>
+
+      <dl class="artist-detail-specs">
+        <div>
+          <dt>SCHEDULE</dt>
+          <dd>{{ artist.schedule }}</dd>
+        </div>
+        <div>
+          <dt>MINIMUM</dt>
+          <dd>{{ artist.min_price }}</dd>
+        </div>
+        <div>
+          <dt>INSTAGRAM</dt>
+          <dd>{{ artist.instagram }}</dd>
+        </div>
+      </dl>
+
+      <div class="hero-actions">
+        <a href="/booking?artist={{ artist.slug }}" class="btn btn-primary">指定預約 {{ artist.name }}</a>
+        <a href="/works?artist={{ artist.slug }}" class="btn btn-outline-light">於作品牆篩選</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section parchment-section">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-title-group">
+        <span class="section-label">★ PORTFOLIO ★</span>
+        <h2 class="section-title">{{ artist.name }} 的作品與 Flash</h2>
+      </div>
+      <span class="results-hint">共 {{ works|length }} 件</span>
+    </div>
+
+    <div class="works-grid works-grid-light">
+      {% for work in works %}
+      <article class="work-card work-card-interactive" data-work-id="{{ work.id }}">
+        <button
+          type="button"
+          class="work-open-trigger"
+          data-work='{{ work | tojson }}'
+          aria-label="開啟 {{ work.title }} 大圖與詳情"
+        >
+          <div class="work-media">
+            <img src="{{ work.image }}" alt="{{ work.title }}" loading="lazy">
+            <span class="status-badge {{ work.status_class }}">{{ work.status.replace('認領圖-', '') }}</span>
+            <span class="work-hover-hint">VIEW FLASH ＋</span>
+          </div>
+          <div class="work-card-body">
+            <div class="work-meta-top">
+              <span class="work-id">{{ work.id }}</span>
+              <span class="work-style-tag">{{ work.style }}・{{ work.color }}</span>
+            </div>
+            <h3 class="work-title">{{ work.title }}</h3>
+            <p class="work-price-preview">{{ work.price_range }}</p>
+            <div class="work-card-foot">
+              <span class="work-placement">{{ work.placement }}</span>
+              <span class="work-placement">{{ work.size }}</span>
+            </div>
+          </div>
+        </button>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section dark-section">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-title-group">
+        <span class="section-label">★ OTHER ARTISTS ★</span>
+        <h2 class="section-title light-title">其他駐店夥伴</h2>
+      </div>
+    </div>
+    <div class="other-artists-row">
+      {% for other in other_artists %}
+      <a href="/artists/{{ other.slug }}" class="other-artist-pill">
+        <span class="mini-badge" aria-hidden="true">{{ other.seal }}</span>
+        <span>
+          <strong>{{ other.name }}</strong>
+          <small>{{ other.styles|join('・') }}</small>
+        </span>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- 共用燈箱 -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lbTitle" aria-hidden="true">
+  <div class="lightbox-backdrop" id="lbBackdrop"></div>
+  <div class="lightbox-dialog">
+    <button type="button" class="lightbox-close" id="lbClose" aria-label="關閉燈箱">×</button>
+    <div class="lightbox-media">
+      <img id="lbImage" src="" alt="">
+    </div>
+    <div class="lightbox-content">
+      <div class="lb-head-row">
+        <span class="work-id" id="lbId"></span>
+        <span class="status-badge" id="lbStatus"></span>
+      </div>
+      <h2 class="lb-title" id="lbTitle"></h2>
+      <p class="lb-artist">
+        <span class="mini-badge" id="lbArtistSeal" aria-hidden="true"></span>
+        ARTIST：<a id="lbArtistLink" href="#"></a>
+      </p>
+      <p class="lb-desc" id="lbDesc"></p>
+      <dl class="lb-specs">
+        <div>
+          <dt>STYLE / INK</dt>
+          <dd id="lbStyleColor"></dd>
+        </div>
+        <div>
+          <dt>PLACEMENT</dt>
+          <dd id="lbPlacement"></dd>
+        </div>
+        <div>
+          <dt>SIZE</dt>
+          <dd id="lbSize"></dd>
+        </div>
+        <div>
+          <dt>PRICE RANGE</dt>
+          <dd id="lbPrice" class="accent-red"></dd>
+        </div>
+      </dl>
+      <div class="lb-rules">
+        <h3>★ BOOKING RULES 預約規則</h3>
+        <p id="lbRules"></p>
+      </div>
+      <div class="lb-actions">
+        <a id="lbBookBtn" href="/booking" class="btn btn-primary">預約／認領此作品</a>
+        <a id="lbArtistPageBtn" href="/works" class="btn btn-dark-outline">瀏覽全部作品</a>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script src="/static/js/works.js" defer></script>
+{% endblock %}

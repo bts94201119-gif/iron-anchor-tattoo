@@ -1,0 +1,186 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="page-hero" id="top">
+  <div class="container page-hero-inner">
+    <div>
+      <span class="section-label">★ FLASH &amp; PORTFOLIO ★</span>
+      <h1 class="page-title">作品牆與認領圖</h1>
+      <p class="page-subtitle">點擊任意圖稿即可開啟大圖燈箱，查看尺寸、價格區間與認領規則，並一鍵帶入預約單。</p>
+    </div>
+    <div class="stamp-pill" aria-hidden="true">BOLD WILL HOLD</div>
+  </div>
+</section>
+
+<section class="section parchment-section works-section">
+  <div class="container">
+    <form class="filter-bar" id="filterForm" aria-label="篩選作品">
+      <div class="filter-group">
+        <label for="filterStyle">STYLE 風格</label>
+        <select id="filterStyle" name="style">
+          <option value="">全部風格</option>
+          {% for item in studio.filters.styles %}
+          <option value="{{ item }}" {% if active_filters.style == item %}selected{% endif %}>{{ item }}</option>
+          {% endfor %}
+        </select>
+      </div>
+
+      <div class="filter-group">
+        <label for="filterArtist">ARTIST 刺青師</label>
+        <select id="filterArtist" name="artist">
+          <option value="">全部師傅</option>
+          {% for artist in artists %}
+          <option value="{{ artist.slug }}" {% if active_filters.artist == artist.slug %}selected{% endif %}>{{ artist.name }}</option>
+          {% endfor %}
+        </select>
+      </div>
+
+      <div class="filter-group">
+        <label for="filterPlacement">SPOT 部位</label>
+        <select id="filterPlacement" name="placement">
+          <option value="">全部部位</option>
+          {% for item in studio.filters.placements %}
+          <option value="{{ item }}" {% if active_filters.placement == item %}selected{% endif %}>{{ item }}</option>
+          {% endfor %}
+        </select>
+      </div>
+
+      <div class="filter-group">
+        <label for="filterColor">INK 色調</label>
+        <select id="filterColor" name="color">
+          <option value="">黑白／彩色</option>
+          {% for item in studio.filters.colors %}
+          <option value="{{ item }}" {% if active_filters.color == item %}selected{% endif %}>{{ item }}</option>
+          {% endfor %}
+        </select>
+      </div>
+
+      <div class="filter-group">
+        <label for="filterStatus">STATUS 狀態</label>
+        <select id="filterStatus" name="status">
+          <option value="">全部狀態</option>
+          {% for item in studio.filters.statuses %}
+          <option value="{{ item }}" {% if active_filters.status == item %}selected{% endif %}>{{ item }}</option>
+          {% endfor %}
+        </select>
+      </div>
+
+      <div class="filter-actions">
+        <button type="button" id="resetFilters" class="btn-reset">重設</button>
+      </div>
+    </form>
+
+    <div class="status-chips" role="group" aria-label="快速狀態篩選">
+      <button type="button" class="chip {% if not active_filters.status %}is-active{% endif %}" data-status="">ALL 全部</button>
+      <button type="button" class="chip {% if active_filters.status == '認領圖-可認領' %}is-active{% endif %}" data-status="認領圖-可認領">★ 可認領</button>
+      <button type="button" class="chip {% if active_filters.status == '認領圖-已預訂' %}is-active{% endif %}" data-status="認領圖-已預訂">已預訂</button>
+      <button type="button" class="chip {% if active_filters.status == '認領圖-已認領' %}is-active{% endif %}" data-status="認領圖-已認領">已認領</button>
+      <button type="button" class="chip {% if active_filters.status == '已完成作品' %}is-active{% endif %}" data-status="已完成作品">已完成作品</button>
+    </div>
+
+    <div class="results-bar">
+      <p id="resultsCount">共顯示 <strong>{{ works|length }}</strong> / {{ all_works_count }} 件作品</p>
+      <span class="results-hint">點開圖稿檢視尺寸、價格與規則</span>
+    </div>
+
+    <div class="works-grid works-grid-light" id="worksGrid">
+      {% for work in works %}
+      <article class="work-card work-card-interactive" data-work-id="{{ work.id }}">
+        <button
+          type="button"
+          class="work-open-trigger"
+          data-work='{{ work | tojson }}'
+          aria-label="開啟 {{ work.title }} 大圖與詳情"
+        >
+          <div class="work-media">
+            <img src="{{ work.image }}" alt="{{ work.title }} - {{ work.style }}" loading="lazy">
+            <span class="status-badge {{ work.status_class }}">{{ work.status.replace('認領圖-', '') }}</span>
+            <span class="work-hover-hint">VIEW FLASH ＋</span>
+          </div>
+          <div class="work-card-body">
+            <div class="work-meta-top">
+              <span class="work-id">{{ work.id }}</span>
+              <span class="work-style-tag">{{ work.style }}・{{ work.color }}</span>
+            </div>
+            <h3 class="work-title">{{ work.title }}</h3>
+            <p class="work-price-preview">{{ work.price_range }}</p>
+            <div class="work-card-foot">
+              <span class="work-artist-link">
+                <span class="mini-badge" aria-hidden="true">{{ work.artist_seal }}</span>
+                {{ work.artist_name }}
+              </span>
+              <span class="work-placement">{{ work.placement }}・{{ work.size }}</span>
+            </div>
+          </div>
+        </button>
+      </article>
+      {% endfor %}
+    </div>
+
+    <div class="empty-state {% if works %}is-hidden{% endif %}" id="emptyState">
+      <span class="crest-badge crest-badge-lg" aria-hidden="true">!</span>
+      <h3>目前沒有符合篩選條件的 Flash</h3>
+      <p>放寬條件再試一次，看看更多老派圖稿。</p>
+      <button type="button" class="btn btn-dark" id="emptyResetBtn">顯示全部作品</button>
+    </div>
+  </div>
+</section>
+
+<!-- 大圖燈箱 Modal -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lbTitle" aria-hidden="true">
+  <div class="lightbox-backdrop" id="lbBackdrop"></div>
+  <div class="lightbox-dialog">
+    <button type="button" class="lightbox-close" id="lbClose" aria-label="關閉燈箱">×</button>
+
+    <div class="lightbox-media">
+      <img id="lbImage" src="" alt="">
+    </div>
+
+    <div class="lightbox-content">
+      <div class="lb-head-row">
+        <span class="work-id" id="lbId"></span>
+        <span class="status-badge" id="lbStatus"></span>
+      </div>
+      <h2 class="lb-title" id="lbTitle"></h2>
+      <p class="lb-artist">
+        <span class="mini-badge" id="lbArtistSeal" aria-hidden="true"></span>
+        ARTIST：<a id="lbArtistLink" href="#"></a>
+      </p>
+      <p class="lb-desc" id="lbDesc"></p>
+
+      <dl class="lb-specs">
+        <div>
+          <dt>STYLE / INK</dt>
+          <dd id="lbStyleColor"></dd>
+        </div>
+        <div>
+          <dt>PLACEMENT</dt>
+          <dd id="lbPlacement"></dd>
+        </div>
+        <div>
+          <dt>SIZE</dt>
+          <dd id="lbSize"></dd>
+        </div>
+        <div>
+          <dt>PRICE RANGE</dt>
+          <dd id="lbPrice" class="accent-red"></dd>
+        </div>
+      </dl>
+
+      <div class="lb-rules">
+        <h3>★ BOOKING RULES 預約規則</h3>
+        <p id="lbRules"></p>
+      </div>
+
+      <div class="lb-actions">
+        <a id="lbBookBtn" href="/booking" class="btn btn-primary">預約／認領此作品</a>
+        <a id="lbArtistPageBtn" href="/artists" class="btn btn-dark-outline">查看師傅作品</a>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script src="/static/js/works.js" defer></script>
+{% endblock %}

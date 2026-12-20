@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" width="600" height="800" role="img">
+  <title>烈焰紅心</title>
+  <defs>
+    <radialGradient id="vignette" cx="50%" cy="48%" r="65%">
+      <stop offset="0%" stop-color="#FBF5E8"/>
+      <stop offset="100%" stop-color="#F2E6D0"/>
+    </radialGradient>
+    <pattern id="halftone" width="12" height="12" patternUnits="userSpaceOnUse">
+      <circle cx="6" cy="6" r="1.1" fill="#11100F" fill-opacity="0.06"/>
+    </pattern>
+  </defs>
+  <rect width="600" height="800" fill="url(#vignette)"/>
+  <rect width="600" height="800" fill="url(#halftone)"/>
+  
+  <polygon points="380.0,355.0 535.0,355.0 532.7,388.1 379.2,366.3" fill="#D99B26" fill-opacity="0.22"/>
+  <polygon points="373.9,385.6 517.1,444.9 502.3,474.6 368.9,395.7" fill="#D99B26" fill-opacity="0.22"/>
+  <polygon points="356.6,411.6 466.2,521.2 441.1,542.9 348.0,419.0" fill="#D99B26" fill-opacity="0.22"/>
+  <polygon points="330.6,428.9 389.9,572.1 358.4,582.6 319.9,432.5" fill="#D99B26" fill-opacity="0.22"/>
+  <polygon points="300.0,435.0 300.0,590.0 266.9,587.7 288.7,434.2" fill="#D99B26" fill-opacity="0.22"/>
+  <polygon points="269.4,428.9 210.1,572.1 180.4,557.3 259.3,423.9" fill="#D99B26" fill-opacity="0.22"/>
+  <polygon points="243.4,411.6 133.8,521.2 112.1,496.1 236.0,403.0" fill="#D99B26" fill-opacity="0.22"/>
+  <polygon points="226.1,385.6 82.9,444.9 72.4,413.4 222.5,374.9" fill="#D99B26" fill-opacity="0.22"/>
+  <polygon points="220.0,355.0 65.0,355.0 67.3,321.9 220.8,343.7" fill="#D99B26" fill-opacity="0.22"/>
+  <polygon points="226.1,324.4 82.9,265.1 97.7,235.4 231.1,314.3" fill="#D99B26" fill-opacity="0.22"/>
+  <polygon points="243.4,298.4 133.8,188.8 158.9,167.1 252.0,291.0" fill="#D99B26" fill-opacity="0.22"/>
+  <polygon points="269.4,281.1 210.1,137.9 241.6,127.4 280.1,277.5" fill="#D99B26" fill-opacity="0.22"/>
+  <polygon points="300.0,275.0 300.0,120.0 333.1,122.3 311.3,275.8" fill="#D99B26" fill-opacity="0.22"/>
+  <polygon points="330.6,281.1 389.9,137.9 419.6,152.7 340.7,286.1" fill="#D99B26" fill-opacity="0.22"/>
+  <polygon points="356.6,298.4 466.2,188.8 487.9,213.9 364.0,307.0" fill="#D99B26" fill-opacity="0.22"/>
+  <polygon points="373.9,324.4 517.1,265.1 527.6,296.6 377.5,335.1" fill="#D99B26" fill-opacity="0.22"/>
+  <g transform="translate(300,375)">
+    <!-- Flame Crown -->
+    <path d="M 0 -225 C 24 -175, 52 -155, 42 -115 C 66 -150, 84 -120, 64 -82 L -64 -82 C -84 -120, -66 -150, -42 -115 C -52 -155, -24 -175, 0 -225 Z" fill="#D99B26" stroke="#11100F" stroke-width="5.5" stroke-linejoin="round"/>
+    <path d="M 0 -185 C 16 -145, 28 -125, 22 -92 L -22 -92 C -28 -125, -16 -145, 0 -185 Z" fill="#C82D26"/>
+    <!-- Heart -->
+    <path d="M 0 135 C -170 25, -155 -115, -56 -115 C -18 -115, 0 -82, 0 -62 C 0 -82, 18 -115, 56 -115 C 155 -115, 170 25, 0 135 Z" fill="#C82D26" stroke="#11100F" stroke-width="7" stroke-linejoin="round"/>
+    <!-- Thorns -->
+    <path d="M -112 -18 C -45 25, 45 -35, 112 18" fill="none" stroke="#235B4E" stroke-width="10" stroke-linecap="round"/>
+    <path d="M -112 -18 C -45 25, 45 -35, 112 18" fill="none" stroke="#11100F" stroke-width="3.5" stroke-dasharray="14 14"/>
+    <!-- Shine -->
+    <path d="M -68 -74 C -85 -56, -86 -34, -76 -18" fill="none" stroke="#FBF5E8" stroke-width="7" stroke-linecap="round"/>
+  </g>
+  
+  <g>
+    <polygon points="96.0,592.0 140.0,592.0 140.0,648.0 96.0,648.0 116.0,620" fill="#8E1E19" stroke="#11100F" stroke-width="4" stroke-linejoin="round"/>
+    <polygon points="504.0,592.0 460.0,592.0 460.0,648.0 504.0,648.0 484.0,620" fill="#8E1E19" stroke="#11100F" stroke-width="4" stroke-linejoin="round"/>
+    <rect x="130.0" y="582.0" width="340" height="56" fill="#C82D26" stroke="#11100F" stroke-width="4.5"/>
+    <text x="300" y="619" text-anchor="middle" font-family="Impact, Arial Black, sans-serif" font-size="29" fill="#FBF5E8" letter-spacing="4">DEVOTION</text>
+  </g>
+  
+  <rect x="18" y="18" width="564" height="764" fill="none" stroke="#11100F" stroke-width="5"/>
+  <rect x="28" y="28" width="544" height="744" fill="none" stroke="#C82D26" stroke-width="2"/>
+  <polygon points="44,44 50,56 62,56 52,64 56,76 44,68 32,76 36,64 26,56 38,56" fill="#D99B26" stroke="#11100F" stroke-width="2" transform="scale(0.65) translate(22,22)"/>
+  <polygon points="44,44 50,56 62,56 52,64 56,76 44,68 32,76 36,64 26,56 38,56" fill="#D99B26" stroke="#11100F" stroke-width="2" transform="translate(524,14) scale(0.65)"/>
+  
+  <rect x="28" y="728" width="544" height="44" fill="#11100F"/>
+  <text x="44" y="755" font-family="Impact, Arial Black, sans-serif" font-size="16" fill="#D99B26" letter-spacing="2">F-006</text>
+  <text x="556" y="755" text-anchor="end" font-family="Arial Black, sans-serif" font-size="14" fill="#FBF5E8" letter-spacing="2">SACRED HEART</text>
+</svg>

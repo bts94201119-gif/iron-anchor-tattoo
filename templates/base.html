@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ page_title }}</title>
+  <meta name="description" content="{{ studio.hero_subtitle }}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Noto+Sans+TC:wght@400;500;700;900&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/css/style.css?v=4">
+  {% block extra_head %}{% endblock %}
+</head>
+<body class="page-{{ active_page or 'default' }}">
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="/" class="brand" aria-label="{{ studio.name }} 首頁">
+        <span class="crest-badge" aria-hidden="true">{{ studio.seal_char }}</span>
+        <span class="brand-text">
+          <span class="brand-name">{{ studio.romaji }}</span>
+          <span class="brand-sub">{{ studio.name }}・{{ studio.est_year }}</span>
+        </span>
+      </a>
+
+      <button class="nav-toggle" id="navToggle" type="button" aria-label="開啟選單" aria-expanded="false" aria-controls="siteNav">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav class="site-nav" id="siteNav" aria-label="主導覽">
+        <a href="/" class="nav-link {% if active_page == 'home' %}is-active{% endif %}">
+          <span class="nav-en">HOME</span>
+          <span class="nav-zh">首頁</span>
+        </a>
+        <a href="/works" class="nav-link {% if active_page == 'works' %}is-active{% endif %}">
+          <span class="nav-en">FLASH</span>
+          <span class="nav-zh">作品牆</span>
+        </a>
+        <a href="/artists" class="nav-link {% if active_page == 'artists' %}is-active{% endif %}">
+          <span class="nav-en">ARTISTS</span>
+          <span class="nav-zh">刺青師</span>
+        </a>
+        <a href="/booking" class="nav-link nav-cta {% if active_page == 'booking' %}is-active{% endif %}">
+          <span class="nav-zh">BOOK NOW 預約</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="mainContent">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <div class="footer-brand-row">
+          <span class="crest-badge crest-badge-lg" aria-hidden="true">{{ studio.seal_char }}</span>
+          <div>
+            <p class="footer-title">{{ studio.romaji }}</p>
+            <p class="footer-sub">{{ studio.name }}・{{ studio.est_year }}</p>
+          </div>
+        </div>
+        <p class="footer-tagline">{{ studio.tagline }}</p>
+        <p class="footer-meta">{{ studio.location }}<br>{{ studio.hours }}</p>
+      </div>
+
+      <div class="footer-col">
+        <h3 class="footer-heading">SHOP MENU</h3>
+        <ul class="footer-links">
+          <li><a href="/">首頁 Home</a></li>
+          <li><a href="/works">作品與認領牆 Flash</a></li>
+          <li><a href="/works?status=認領圖-可認領">可認領 Flash 圖稿</a></li>
+          <li><a href="/artists">駐店刺青師 Artists</a></li>
+          <li><a href="/booking">預約諮詢 Booking</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3 class="footer-heading">CONNECT</h3>
+        <ul class="footer-links">
+          <li>
+            <a href="{{ studio.social.instagram_url }}" target="_blank" rel="noopener noreferrer">
+              Instagram {{ studio.social.instagram_handle }}
+            </a>
+          </li>
+          <li>
+            <a href="{{ studio.social.line_url }}" target="_blank" rel="noopener noreferrer">
+              LINE 官方帳號 {{ studio.social.line_id }}
+            </a>
+          </li>
+          <li>
+            <span class="footer-muted">{{ studio.social.email }}</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>© 2026 {{ studio.english_name }}・{{ studio.name }}（示範資料版本）</p>
+      <a href="#top" class="back-to-top" aria-label="回到頂端">▲ BACK TO TOP</a>
+    </div>
+  </footer>
+
+  <script src="/static/js/main.js" defer></script>
+  {% block extra_scripts %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,1899 @@
+/* =====================================================================
+   IRON ANCHOR TATTOO PARLOR（鐵錨刺青社）— 美式傳統刺青設計系統
+   ===================================================================== */
+
+:root {
+  --bg-dark: #11100f;
+  --bg-charcoal: #1b1815;
+  --bg-surface: #25211d;
+  --bg-parchment: #f2e6d0;
+  --bg-parchment-alt: #e6d5b8;
+  --bg-card-light: #fbf5e8;
+
+  --ink: #11100f;
+  --ink-soft: #3a342e;
+  --ink-muted: #695f55;
+  --cream: #fbf5e8;
+  --cream-muted: #cabfa9;
+
+  --red: #c82d26;
+  --red-dark: #971f1a;
+  --gold: #d99b26;
+  --gold-dark: #b07c18;
+  --navy: #1b3b5f;
+  --teal: #235b4e;
+
+  --border-dark: #11100f;
+  --border-light: rgba(251, 245, 232, 0.16);
+  --border-tan: #bfa988;
+
+  --font-display: "Bebas Neue", "Oswald", "Arial Black", sans-serif;
+  --font-condensed: "Oswald", "Noto Sans TC", sans-serif;
+  --font-sans: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+
+  --container: 1180px;
+  --shadow-hard: 6px 6px 0 #11100f;
+  --shadow-hard-sm: 4px 4px 0 #11100f;
+  --shadow-hard-gold: 6px 6px 0 #d99b26;
+  --shadow-modal: 10px 10px 0 #c82d26;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  color: var(--ink);
+  background: var(--bg-dark);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+body.modal-open {
+  overflow: hidden;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+}
+
+h1, h2, h3, h4 {
+  margin: 0;
+  line-height: 1.18;
+  font-weight: 900;
+}
+
+.container {
+  width: min(100% - 2.5rem, var(--container));
+  margin-inline: auto;
+}
+
+.accent-gold {
+  color: var(--gold);
+}
+
+.accent-red {
+  color: var(--red);
+}
+
+.is-hidden {
+  display: none !important;
+}
+
+/* ---------- 徽章元件 ---------- */
+.crest-badge {
+  display: inline-grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  background: var(--red);
+  color: var(--gold);
+  font-size: 1.15rem;
+  font-weight: 900;
+  border: 2.5px solid var(--gold);
+  border-radius: 50%;
+  flex-shrink: 0;
+  line-height: 1;
+}
+
+.crest-badge-lg {
+  width: 54px;
+  height: 54px;
+  font-size: 1.65rem;
+}
+
+.mini-badge {
+  display: inline-grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  background: var(--ink);
+  color: var(--gold);
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  letter-spacing: 0.02em;
+  border: 1.5px solid var(--gold);
+  border-radius: 50%;
+  flex-shrink: 0;
+  line-height: 1;
+}
+
+/* ---------- 按鈕 ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.8rem 1.65rem;
+  font-family: var(--font-condensed);
+  font-weight: 700;
+  font-size: 0.98rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border: 3px solid var(--ink);
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+}
+
+.btn:hover {
+  transform: translate(-2px, -2px);
+}
+
+.btn-block {
+  width: 100%;
+}
+
+.btn-primary {
+  background: var(--red);
+  color: var(--cream);
+  border-color: var(--ink);
+  box-shadow: var(--shadow-hard-sm);
+}
+
+.btn-primary:hover {
+  background: var(--red-dark);
+  box-shadow: 6px 6px 0 var(--ink);
+}
+
+.btn-gold {
+  background: var(--gold);
+  color: var(--ink);
+  border-color: var(--ink);
+  box-shadow: var(--shadow-hard-sm);
+}
+
+.btn-gold:hover {
+  background: #ebb03c;
+  box-shadow: 6px 6px 0 var(--ink);
+}
+
+.btn-dark {
+  background: var(--ink);
+  color: var(--cream);
+  border-color: var(--ink);
+  box-shadow: var(--shadow-hard-sm);
+}
+
+.btn-dark:hover {
+  background: var(--bg-surface);
+  box-shadow: 6px 6px 0 var(--red);
+}
+
+.btn-dark-outline {
+  background: transparent;
+  color: var(--ink);
+  border-color: var(--ink);
+}
+
+.btn-dark-outline:hover {
+  background: var(--ink);
+  color: var(--cream);
+}
+
+.btn-outline-light {
+  background: transparent;
+  color: var(--cream);
+  border-color: var(--gold);
+}
+
+.btn-outline-light:hover {
+  background: var(--gold);
+  color: var(--ink);
+}
+
+.text-link {
+  font-family: var(--font-condensed);
+  font-weight: 700;
+  font-size: 0.96rem;
+  letter-spacing: 0.08em;
+  border-bottom: 3px solid var(--red);
+  padding-bottom: 2px;
+  color: var(--ink);
+}
+
+.text-link:hover {
+  color: var(--red);
+}
+
+.text-link.light-link {
+  color: var(--cream);
+  border-bottom-color: var(--gold);
+}
+
+.text-link.light-link:hover {
+  color: var(--gold);
+}
+
+/* ---------- 導覽列 ---------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--bg-dark);
+  border-bottom: 3px solid var(--gold);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 76px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: var(--cream);
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.05;
+}
+
+.brand-name {
+  font-family: var(--font-display);
+  font-size: 1.85rem;
+  letter-spacing: 0.1em;
+  color: var(--cream);
+}
+
+.brand-sub {
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  color: var(--gold);
+  font-weight: 700;
+}
+
+.site-nav {
+  display: flex;
+  align-items: center;
+  gap: 1.8rem;
+}
+
+.nav-link {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1.1;
+  color: var(--cream-muted);
+  position: relative;
+  padding: 0.25rem 0;
+  transition: color 0.15s ease;
+}
+
+.nav-en {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  letter-spacing: 0.1em;
+}
+
+.nav-zh {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.nav-link:hover,
+.nav-link.is-active {
+  color: var(--gold);
+}
+
+.nav-link.is-active::after {
+  content: "";
+  position: absolute;
+  bottom: -6px;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--red);
+}
+
+.nav-cta {
+  padding: 0.62rem 1.25rem;
+  background: var(--red);
+  color: var(--cream) !important;
+  border: 2px solid var(--gold);
+  box-shadow: 3px 3px 0 #000;
+}
+
+.nav-cta .nav-zh {
+  font-family: var(--font-condensed);
+  font-size: 0.94rem;
+  letter-spacing: 0.08em;
+}
+
+.nav-cta:hover {
+  background: var(--red-dark);
+  transform: translate(-1px, -1px);
+}
+
+.nav-cta.is-active::after {
+  display: none;
+}
+
+.nav-toggle {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 42px;
+  height: 42px;
+  padding: 8px;
+  background: transparent;
+  border: 2px solid var(--gold);
+  cursor: pointer;
+}
+
+.nav-toggle span {
+  display: block;
+  width: 100%;
+  height: 2.5px;
+  background: var(--cream);
+}
+
+/* ---------- Hero ---------- */
+.hero {
+  padding: 4.5rem 0 4.8rem;
+  background:
+    radial-gradient(circle at 75% 30%, rgba(200, 45, 38, 0.22), transparent 52%),
+    radial-gradient(circle at 15% 80%, rgba(217, 155, 38, 0.14), transparent 48%),
+    var(--bg-charcoal);
+  color: var(--cream);
+  border-bottom: 3px solid var(--ink);
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.08fr 0.92fr;
+  gap: 3.5rem;
+  align-items: center;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-condensed);
+  font-size: 0.88rem;
+  letter-spacing: 0.18em;
+  color: var(--gold);
+  margin: 0 0 0.85rem;
+  font-weight: 700;
+}
+
+.hero-title {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.hero-title-en {
+  font-family: var(--font-display);
+  font-size: clamp(3.6rem, 7vw, 5.8rem);
+  line-height: 0.92;
+  letter-spacing: 0.05em;
+  color: var(--cream);
+  text-shadow: 5px 5px 0 var(--red);
+}
+
+.hero-title-zh {
+  font-size: clamp(1.7rem, 3vw, 2.3rem);
+  font-weight: 900;
+  letter-spacing: 0.14em;
+  color: var(--gold);
+  margin-top: 0.35rem;
+}
+
+.hero-ribbon {
+  display: inline-block;
+  margin: 1.25rem 0 0;
+  padding: 0.35rem 1rem;
+  background: var(--red);
+  color: var(--cream);
+  font-family: var(--font-condensed);
+  font-weight: 700;
+  font-size: 0.95rem;
+  letter-spacing: 0.12em;
+  border: 2px solid var(--ink);
+  box-shadow: 4px 4px 0 #000;
+}
+
+.hero-desc {
+  margin: 1.45rem 0 2rem;
+  color: var(--cream-muted);
+  max-width: 50ch;
+  font-size: 1.02rem;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+}
+
+.hero-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2.5rem;
+  margin: 2.6rem 0 0;
+  padding-top: 1.6rem;
+  border-top: 2px solid var(--border-light);
+}
+
+.hero-stats dt {
+  font-family: var(--font-condensed);
+  font-size: 0.78rem;
+  letter-spacing: 0.16em;
+  color: var(--cream-muted);
+}
+
+.hero-stats dd {
+  margin: 0.15rem 0 0;
+  font-family: var(--font-display);
+  font-size: 2.4rem;
+  line-height: 1;
+  color: var(--cream);
+}
+
+.hero-stats dd small {
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  font-weight: 700;
+  margin-left: 0.3rem;
+  color: var(--cream-muted);
+}
+
+.hero-poster-frame {
+  border: 4px solid var(--gold);
+  padding: 10px;
+  background: var(--bg-dark);
+  box-shadow: 10px 10px 0 var(--red);
+}
+
+.hero-art-img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+}
+
+/* ---------- 跑馬燈橫條 ---------- */
+.parlor-marquee {
+  background: var(--gold);
+  color: var(--ink);
+  border-block: 3px solid var(--ink);
+  padding: 0.65rem 0;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.marquee-track {
+  display: inline-flex;
+  gap: 2.2rem;
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  letter-spacing: 0.14em;
+  animation: marquee 24s linear infinite;
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-45%); }
+}
+
+/* ---------- 區塊底色 ---------- */
+.section {
+  padding: 4.5rem 0;
+}
+
+.parchment-section {
+  background:
+    radial-gradient(circle at 12% 18%, rgba(255, 255, 255, 0.38), transparent 45%),
+    var(--bg-parchment);
+  color: var(--ink);
+}
+
+.dark-section {
+  background: var(--bg-charcoal);
+  color: var(--cream);
+  border-block: 3px solid var(--ink);
+}
+
+.section-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin-bottom: 2.4rem;
+  flex-wrap: wrap;
+}
+
+.section-label {
+  display: block;
+  font-family: var(--font-condensed);
+  font-size: 0.85rem;
+  letter-spacing: 0.2em;
+  color: var(--red);
+  font-weight: 700;
+  margin-bottom: 0.35rem;
+}
+
+.dark-section .section-label {
+  color: var(--gold);
+}
+
+.section-title {
+  font-size: clamp(1.85rem, 3.2vw, 2.55rem);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.light-title {
+  color: var(--cream);
+}
+
+.section-lead {
+  color: var(--ink-soft);
+  max-width: 44ch;
+  margin: 0;
+  font-weight: 500;
+}
+
+.section-center-cta {
+  margin-top: 2.8rem;
+  text-align: center;
+}
+
+/* ---------- 內頁 Hero ---------- */
+.page-hero {
+  padding: 3.4rem 0 2.9rem;
+  background: var(--bg-charcoal);
+  color: var(--cream);
+  border-bottom: 4px solid var(--red);
+}
+
+.page-hero .section-label {
+  color: var(--gold);
+}
+
+.page-hero-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+
+.page-title {
+  font-size: clamp(2.1rem, 4.2vw, 3rem);
+  letter-spacing: 0.08em;
+  margin-bottom: 0.55rem;
+  color: var(--cream);
+}
+
+.page-subtitle {
+  margin: 0;
+  color: var(--cream-muted);
+  max-width: 58ch;
+}
+
+.stamp-pill {
+  font-family: var(--font-display);
+  font-size: 1.55rem;
+  letter-spacing: 0.14em;
+  color: var(--ink);
+  background: var(--gold);
+  border: 3px solid var(--ink);
+  padding: 0.45rem 1.25rem;
+  box-shadow: 4px 4px 0 var(--red);
+  transform: rotate(-2deg);
+}
+
+/* ---------- 老派鐵則三欄 ---------- */
+.philosophy-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.75rem;
+}
+
+.philosophy-card {
+  background: var(--bg-card-light);
+  border: 3px solid var(--ink);
+  padding: 1.75rem 1.5rem;
+  box-shadow: var(--shadow-hard);
+}
+
+.philosophy-num {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  letter-spacing: 0.1em;
+  padding: 0.1rem 0.65rem;
+  background: var(--red);
+  color: var(--cream);
+  border: 2px solid var(--ink);
+  margin-bottom: 0.9rem;
+}
+
+.philosophy-title {
+  font-family: var(--font-display);
+  font-size: 1.85rem;
+  letter-spacing: 0.08em;
+  margin-bottom: 0.55rem;
+}
+
+.philosophy-body {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 0.95rem;
+}
+
+/* ---------- 作品 / Flash 卡片 ---------- */
+.works-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.8rem;
+}
+
+.work-card {
+  background: var(--bg-card-light);
+  color: var(--ink);
+  border: 3px solid var(--ink);
+  box-shadow: var(--shadow-hard-gold);
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.works-grid-light .work-card {
+  box-shadow: var(--shadow-hard);
+}
+
+.work-card:hover {
+  transform: translate(-3px, -3px);
+  box-shadow: 9px 9px 0 var(--red);
+}
+
+.work-open-trigger {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 0;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.work-media {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  background: var(--bg-parchment);
+  border-bottom: 3px solid var(--ink);
+}
+
+.work-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.35s var(--ease);
+}
+
+.work-card:hover .work-media img {
+  transform: scale(1.03);
+}
+
+.work-hover-hint {
+  position: absolute;
+  top: 0.7rem;
+  right: 0.7rem;
+  padding: 0.24rem 0.65rem;
+  font-family: var(--font-condensed);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  background: var(--ink);
+  color: var(--gold);
+  border: 2px solid var(--gold);
+  opacity: 0;
+  transform: translateY(-4px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.work-card:hover .work-hover-hint,
+.work-open-trigger:focus-visible .work-hover-hint {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.status-badge {
+  position: absolute;
+  top: 0.7rem;
+  left: 0.7rem;
+  padding: 0.24rem 0.68rem;
+  font-size: 0.74rem;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  border: 2px solid var(--ink);
+}
+
+.status-available {
+  background: var(--red);
+  color: var(--cream);
+}
+
+.status-reserved {
+  background: var(--gold);
+  color: var(--ink);
+}
+
+.status-claimed {
+  background: #524b44;
+  color: var(--cream);
+}
+
+.status-completed {
+  background: var(--navy);
+  color: var(--cream);
+}
+
+.work-card-body {
+  padding: 1.05rem 1.15rem 1.15rem;
+}
+
+.work-meta-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.35rem;
+}
+
+.work-id {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  letter-spacing: 0.08em;
+  color: var(--red);
+}
+
+.work-style-tag {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--ink-soft);
+}
+
+.work-title {
+  font-size: 1.18rem;
+  font-weight: 900;
+  margin-bottom: 0.25rem;
+}
+
+.work-price-preview {
+  margin: 0 0 0.75rem;
+  font-size: 0.88rem;
+  color: var(--red);
+  font-weight: 700;
+}
+
+.work-card-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding-top: 0.65rem;
+  border-top: 2px solid var(--bg-parchment-alt);
+  font-size: 0.84rem;
+}
+
+.work-artist-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-weight: 700;
+}
+
+.work-placement {
+  color: var(--ink-muted);
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+/* ---------- 刺青師卡片 ---------- */
+.artists-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem;
+}
+
+.artist-card {
+  background: var(--bg-card-light);
+  border: 3px solid var(--ink);
+  box-shadow: var(--shadow-hard);
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.artist-card:hover {
+  transform: translate(-3px, -3px);
+  box-shadow: 8px 8px 0 var(--red);
+}
+
+.artist-portrait-wrap {
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-bottom: 3px solid var(--ink);
+  background: var(--bg-charcoal);
+}
+
+.artist-portrait-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.artist-card-body {
+  padding: 1rem 1rem 1.15rem;
+}
+
+.artist-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+
+.artist-name {
+  font-size: 1.15rem;
+  font-weight: 900;
+}
+
+.artist-romaji {
+  margin: 0.15rem 0 0.45rem;
+  font-family: var(--font-condensed);
+  font-size: 0.78rem;
+  letter-spacing: 0.1em;
+  color: var(--ink-muted);
+  font-weight: 700;
+}
+
+.artist-role {
+  margin: 0 0 0.5rem;
+  font-size: 0.82rem;
+  color: var(--red);
+  font-weight: 700;
+}
+
+.artist-excerpt {
+  margin: 0;
+  font-size: 0.86rem;
+  color: var(--ink-soft);
+}
+
+.availability-pill {
+  display: inline-block;
+  padding: 0.16rem 0.55rem;
+  font-size: 0.72rem;
+  font-weight: 900;
+  border: 2px solid var(--ink);
+  white-space: nowrap;
+}
+
+.availability-pill.is-open {
+  background: var(--teal);
+  color: var(--cream);
+}
+
+.availability-pill.is-wait {
+  background: var(--gold);
+  color: var(--ink);
+}
+
+/* ---------- 刺青師列表頁 ---------- */
+.artists-list-grid {
+  display: grid;
+  gap: 2.2rem;
+}
+
+.artist-feature-card {
+  display: grid;
+  grid-template-columns: 310px 1fr;
+  background: var(--bg-card-light);
+  border: 3px solid var(--ink);
+  box-shadow: var(--shadow-hard);
+  overflow: hidden;
+}
+
+.artist-feature-media {
+  min-height: 320px;
+  background: var(--bg-charcoal);
+  border-right: 3px solid var(--ink);
+}
+
+.artist-feature-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.artist-feature-body {
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.artist-feature-name {
+  font-size: 1.9rem;
+  font-weight: 900;
+}
+
+.artist-feature-bio {
+  margin: 0;
+  color: var(--ink-soft);
+}
+
+.tag-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.style-chip {
+  padding: 0.24rem 0.7rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  border: 2px solid var(--ink);
+  background: var(--gold);
+  color: var(--ink);
+}
+
+.style-chip.is-muted {
+  background: transparent;
+  color: var(--ink-soft);
+}
+
+.style-chip.on-dark {
+  border-color: var(--gold);
+}
+
+.style-chip.on-dark.is-muted {
+  color: var(--cream-muted);
+  border-color: var(--border-light);
+}
+
+.artist-mini-meta {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  margin: 0.2rem 0;
+  padding: 1rem 0;
+  border-block: 2px solid var(--bg-parchment-alt);
+}
+
+.artist-mini-meta dt {
+  font-family: var(--font-condensed);
+  font-size: 0.76rem;
+  letter-spacing: 0.12em;
+  color: var(--ink-muted);
+  font-weight: 700;
+}
+
+.artist-mini-meta dd {
+  margin: 0.2rem 0 0;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.artist-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  margin-top: auto;
+}
+
+/* ---------- 刺青師個人頁 ---------- */
+.artist-detail-hero {
+  padding: 3.5rem 0 4rem;
+  background: var(--bg-charcoal);
+  color: var(--cream);
+  border-bottom: 4px solid var(--red);
+}
+
+.artist-detail-grid {
+  display: grid;
+  grid-template-columns: 340px 1fr;
+  gap: 3rem;
+  align-items: center;
+}
+
+.artist-detail-portrait {
+  border: 4px solid var(--gold);
+  background: var(--bg-dark);
+  box-shadow: 8px 8px 0 var(--red);
+}
+
+.artist-detail-portrait img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+}
+
+.breadcrumb-link {
+  display: inline-block;
+  font-family: var(--font-condensed);
+  font-size: 0.88rem;
+  letter-spacing: 0.1em;
+  color: var(--gold);
+  margin-bottom: 1rem;
+}
+
+.breadcrumb-link:hover {
+  text-decoration: underline;
+}
+
+.artist-detail-title-row {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.artist-detail-title-row h1 {
+  font-size: clamp(2.2rem, 4vw, 3.1rem);
+  color: var(--cream);
+}
+
+.artist-detail-sub {
+  margin: 0.55rem 0 1.25rem;
+  color: var(--gold);
+  font-weight: 700;
+}
+
+.artist-detail-bio {
+  margin: 0 0 1.4rem;
+  color: var(--cream-muted);
+  max-width: 58ch;
+}
+
+.artist-detail-specs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.2rem;
+  margin: 1.5rem 0 2rem;
+  padding: 1.15rem 0;
+  border-block: 2px solid var(--border-light);
+}
+
+.artist-detail-specs dt {
+  font-family: var(--font-condensed);
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+  color: var(--gold);
+}
+
+.artist-detail-specs dd {
+  margin: 0.25rem 0 0;
+  font-size: 0.94rem;
+  font-weight: 700;
+}
+
+.other-artists-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.1rem;
+}
+
+.other-artist-pill {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 1rem 1.2rem;
+  border: 2px solid var(--gold);
+  background: var(--bg-surface);
+  color: var(--cream);
+  transition: transform 0.15s ease, background-color 0.15s ease;
+}
+
+.other-artist-pill:hover {
+  background: var(--red);
+  border-color: var(--cream);
+  transform: translate(-2px, -2px);
+}
+
+.other-artist-pill strong {
+  display: block;
+  font-size: 1rem;
+}
+
+.other-artist-pill small {
+  color: var(--cream-muted);
+  font-size: 0.8rem;
+}
+
+/* ---------- 作品牆篩選工具列 ---------- */
+.filter-bar {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr) auto;
+  gap: 0.9rem;
+  align-items: end;
+  padding: 1.25rem;
+  background: var(--bg-card-light);
+  border: 3px solid var(--ink);
+  box-shadow: var(--shadow-hard-sm);
+}
+
+.filter-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.filter-group label {
+  font-family: var(--font-condensed);
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.filter-group select {
+  padding: 0.58rem 0.72rem;
+  background: var(--bg-parchment);
+  border: 2px solid var(--ink);
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.filter-group select:focus {
+  outline: 3px solid var(--red);
+  outline-offset: 0;
+}
+
+.btn-reset {
+  padding: 0.62rem 1.15rem;
+  background: var(--ink);
+  border: 2px solid var(--ink);
+  color: var(--gold);
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.btn-reset:hover {
+  background: var(--red);
+  color: var(--cream);
+}
+
+.status-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin-top: 1.2rem;
+}
+
+.chip {
+  padding: 0.42rem 1rem;
+  border: 2px solid var(--ink);
+  background: var(--bg-card-light);
+  color: var(--ink);
+  font-size: 0.86rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.chip:hover {
+  background: var(--gold);
+}
+
+.chip.is-active {
+  background: var(--red);
+  border-color: var(--ink);
+  color: var(--cream);
+  box-shadow: 3px 3px 0 var(--ink);
+}
+
+.results-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 1.4rem 0 1.25rem;
+  font-size: 0.92rem;
+  font-weight: 500;
+}
+
+.results-hint {
+  font-size: 0.84rem;
+  color: var(--ink-muted);
+}
+
+.empty-state {
+  text-align: center;
+  padding: 4rem 1.5rem;
+  border: 3px dashed var(--ink);
+  background: var(--bg-card-light);
+  margin-top: 1rem;
+}
+
+.empty-state h3 {
+  margin: 1rem 0 0.45rem;
+}
+
+.empty-state p {
+  margin: 0 0 1.5rem;
+  color: var(--ink-soft);
+}
+
+/* ---------- 大圖燈箱 ---------- */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 1100;
+  display: none;
+  place-items: center;
+  padding: 1.25rem;
+}
+
+.lightbox.is-open {
+  display: grid;
+}
+
+.lightbox-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(10, 9, 8, 0.88);
+}
+
+.lightbox-dialog {
+  position: relative;
+  z-index: 2;
+  isolation: isolate;
+  width: min(100%, 960px);
+  max-height: 90vh;
+  overflow-y: auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background-color: var(--bg-card-light);
+  color: var(--ink);
+  opacity: 1;
+  border: 4px solid var(--ink);
+  box-shadow: var(--shadow-modal);
+}
+
+.lightbox-close {
+  position: absolute;
+  top: 0.8rem;
+  right: 0.8rem;
+  z-index: 3;
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  font-size: 1.5rem;
+  font-weight: 900;
+  line-height: 1;
+  border: 2.5px solid var(--ink);
+  background: var(--gold);
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.lightbox-close:hover {
+  background: var(--red);
+  color: var(--cream);
+}
+
+.lightbox-media {
+  position: relative;
+  background: var(--bg-parchment);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-right: 3px solid var(--ink);
+  padding: 0.75rem;
+}
+
+.lightbox-media img {
+  width: 100%;
+  height: auto;
+  max-height: 82vh;
+  object-fit: contain;
+}
+
+.lightbox-content {
+  padding: 2rem 2rem 1.8rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.lb-head-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding-right: 2.5rem;
+}
+
+.lb-head-row .status-badge {
+  position: static;
+}
+
+.lb-title {
+  font-size: 1.75rem;
+  font-weight: 900;
+}
+
+.lb-artist {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 0;
+  font-size: 0.92rem;
+  font-weight: 700;
+}
+
+.lb-artist a {
+  border-bottom: 2px solid var(--red);
+}
+
+.lb-desc {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 0.94rem;
+}
+
+.lb-specs {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.9rem 1rem;
+  margin: 0.3rem 0;
+  padding: 1rem 0;
+  border-block: 2px solid var(--bg-parchment-alt);
+}
+
+.lb-specs dt {
+  font-family: var(--font-condensed);
+  font-size: 0.76rem;
+  letter-spacing: 0.1em;
+  color: var(--ink-muted);
+  font-weight: 700;
+}
+
+.lb-specs dd {
+  margin: 0.2rem 0 0;
+  font-size: 0.94rem;
+  font-weight: 900;
+}
+
+.lb-rules {
+  background: var(--bg-parchment);
+  border-left: 4px solid var(--red);
+  border-block: 2px solid var(--ink);
+  border-right: 2px solid var(--ink);
+  padding: 0.85rem 1rem;
+}
+
+.lb-rules h3 {
+  font-family: var(--font-condensed);
+  font-size: 0.9rem;
+  letter-spacing: 0.08em;
+  margin-bottom: 0.3rem;
+}
+
+.lb-rules p {
+  margin: 0;
+  font-size: 0.86rem;
+  color: var(--ink-soft);
+}
+
+.lb-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: auto;
+  padding-top: 0.5rem;
+}
+
+/* ---------- 預約頁 ---------- */
+.booking-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr);
+  gap: 2.2rem;
+  align-items: start;
+}
+
+.booking-form {
+  min-width: 0;
+  background: var(--bg-card-light);
+  border: 3px solid var(--ink);
+  box-shadow: var(--shadow-hard);
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.form-row-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.15rem;
+}
+
+.form-field {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.form-field label {
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+
+.req {
+  color: var(--red);
+}
+
+.form-field input,
+.form-field select,
+.form-field textarea {
+  width: 100%;
+  max-width: 100%;
+  padding: 0.72rem 0.85rem;
+  background: var(--bg-parchment);
+  border: 2px solid var(--ink);
+  font-weight: 500;
+}
+
+.form-field input:focus,
+.form-field select:focus,
+.form-field textarea:focus {
+  outline: 3px solid var(--red);
+  outline-offset: 0;
+}
+
+.checkbox-field {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.checkbox-field input {
+  margin-top: 0.3rem;
+  accent-color: var(--red);
+}
+
+.booking-sidebar {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1.6rem;
+  position: sticky;
+  top: 96px;
+}
+
+.summary-card,
+.rules-card {
+  background: var(--bg-card-light);
+  border: 3px solid var(--ink);
+  box-shadow: var(--shadow-hard);
+  padding: 1.5rem;
+}
+
+.summary-card {
+  border-color: var(--red);
+  box-shadow: 6px 6px 0 var(--red);
+}
+
+.summary-card-head {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  margin-bottom: 1rem;
+}
+
+.summary-card-head h2 {
+  font-size: 1.22rem;
+}
+
+.summary-card-head p {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--ink-muted);
+}
+
+.summary-text {
+  margin: 0 0 1rem;
+  padding: 1rem;
+  background: var(--bg-parchment);
+  border: 2px solid var(--ink);
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-family: var(--font-sans);
+  font-size: 0.86rem;
+  line-height: 1.65;
+}
+
+.copy-feedback {
+  min-height: 1.2rem;
+  margin: 0.45rem 0 0.75rem;
+  font-size: 0.84rem;
+  text-align: center;
+  color: var(--teal);
+  font-weight: 700;
+}
+
+.social-jump-grid {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.rules-card h2 {
+  font-family: var(--font-condensed);
+  font-size: 1.2rem;
+  letter-spacing: 0.08em;
+  margin-bottom: 0.8rem;
+}
+
+.rules-list {
+  margin: 0;
+  padding-left: 1.2rem;
+  color: var(--ink-soft);
+  font-size: 0.88rem;
+  display: grid;
+  gap: 0.6rem;
+}
+
+.studio-info-box {
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 2px solid var(--bg-parchment-alt);
+  font-size: 0.86rem;
+  color: var(--ink-soft);
+}
+
+.studio-info-box p {
+  margin: 0 0 0.65rem;
+}
+
+/* ---------- CTA Band ---------- */
+.cta-band {
+  background: var(--bg-dark);
+  color: var(--cream);
+  border-top: 4px solid var(--red);
+}
+
+.cta-band-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 2.5rem;
+  flex-wrap: wrap;
+}
+
+.cta-kicker {
+  display: block;
+  font-family: var(--font-condensed);
+  font-size: 0.88rem;
+  letter-spacing: 0.18em;
+  color: var(--gold);
+  margin-bottom: 0.45rem;
+  font-weight: 700;
+}
+
+.cta-band-copy h2 {
+  font-size: clamp(1.7rem, 3vw, 2.3rem);
+  margin-bottom: 0.65rem;
+}
+
+.cta-band-copy p {
+  margin: 0;
+  max-width: 54ch;
+  color: var(--cream-muted);
+}
+
+.cta-band-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+}
+
+/* ---------- 404 ---------- */
+.not-found-section {
+  padding: 6rem 0;
+}
+
+.not-found-inner {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.not-found-code {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 6rem;
+  line-height: 0.9;
+  color: var(--red);
+  text-shadow: 4px 4px 0 var(--gold);
+}
+
+.not-found-inner p {
+  max-width: 44ch;
+  color: var(--cream-muted);
+}
+
+/* ---------- Footer ---------- */
+.site-footer {
+  background: #0b0a09;
+  color: var(--cream);
+  padding: 4rem 0 2rem;
+  border-top: 4px solid var(--gold);
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr 1fr;
+  gap: 2.5rem;
+  padding-bottom: 2.5rem;
+  border-bottom: 1px solid rgba(251, 245, 232, 0.14);
+}
+
+.footer-brand-row {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  margin-bottom: 0.9rem;
+}
+
+.footer-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 2rem;
+  letter-spacing: 0.1em;
+  line-height: 1;
+}
+
+.footer-sub {
+  margin: 0.15rem 0 0;
+  font-size: 0.74rem;
+  letter-spacing: 0.14em;
+  color: var(--gold);
+  font-weight: 700;
+}
+
+.footer-tagline {
+  margin: 0 0 0.65rem;
+  color: var(--red);
+  font-weight: 900;
+  letter-spacing: 0.08em;
+}
+
+.footer-meta {
+  margin: 0;
+  font-size: 0.86rem;
+  color: var(--cream-muted);
+}
+
+.footer-heading {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  letter-spacing: 0.14em;
+  color: var(--gold);
+  margin-bottom: 0.9rem;
+}
+
+.footer-links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+  font-size: 0.88rem;
+}
+
+.footer-links a {
+  color: var(--cream-muted);
+}
+
+.footer-links a:hover {
+  color: var(--gold);
+}
+
+.footer-muted {
+  color: rgba(251, 245, 232, 0.45);
+}
+
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding-top: 1.5rem;
+  font-size: 0.8rem;
+  color: rgba(251, 245, 232, 0.55);
+  flex-wrap: wrap;
+}
+
+.back-to-top {
+  font-family: var(--font-condensed);
+  letter-spacing: 0.1em;
+  color: var(--gold);
+}
+
+/* ---------- RWD ---------- */
+@media (max-width: 1024px) {
+  .artists-grid,
+  .works-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .filter-bar {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .booking-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .booking-sidebar {
+    position: static;
+  }
+
+  .artist-detail-grid {
+    grid-template-columns: 280px 1fr;
+    gap: 2rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .nav-toggle {
+    display: flex;
+  }
+
+  .site-nav {
+    position: fixed;
+    top: 76px;
+    left: 0;
+    right: 0;
+    background: var(--bg-dark);
+    border-bottom: 3px solid var(--gold);
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 0.75rem 1.25rem 1.25rem;
+    transform: translateY(-130%);
+    opacity: 0;
+    pointer-events: none;
+    transition: transform 0.25s var(--ease), opacity 0.25s ease;
+  }
+
+  .site-nav.is-open {
+    transform: translateY(0);
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .nav-link {
+    flex-direction: row;
+    justify-content: space-between;
+    padding: 0.85rem 0.25rem;
+    border-bottom: 1px solid var(--border-light);
+  }
+
+  .nav-cta {
+    margin-top: 0.85rem;
+    justify-content: center;
+  }
+
+  .hero {
+    padding: 2.8rem 0 3.4rem;
+  }
+
+  .hero-grid,
+  .philosophy-grid,
+  .other-artists-row,
+  .footer-grid,
+  .artist-feature-card,
+  .artist-detail-grid,
+  .lightbox-dialog {
+    grid-template-columns: 1fr;
+  }
+
+  .artist-feature-media {
+    border-right: none;
+    border-bottom: 3px solid var(--ink);
+    max-height: 360px;
+  }
+
+  .artist-mini-meta,
+  .artist-detail-specs,
+  .form-row-2 {
+    grid-template-columns: 1fr;
+  }
+
+  .lightbox-media {
+    border-right: none;
+    border-bottom: 3px solid var(--ink);
+  }
+
+  .lightbox-media img {
+    max-height: 44vh;
+  }
+
+  .lightbox-content {
+    padding: 1.35rem;
+  }
+
+  .filter-bar {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .booking-form {
+    padding: 1.35rem;
+  }
+}
+
+@media (max-width: 520px) {
+  .works-grid,
+  .artists-grid,
+  .filter-bar {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-stats {
+    gap: 1.5rem;
+  }
+}

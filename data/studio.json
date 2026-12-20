@@ -1,0 +1,48 @@
+{
+  "name": "鐵錨刺青社",
+  "romaji": "IRON ANCHOR",
+  "english_name": "IRON ANCHOR TATTOO PARLOR",
+  "seal_char": "★",
+  "est_year": "EST. 2016",
+  "tagline": "BOLD WILL HOLD｜粗線永恆，老派經典",
+  "hero_subtitle": "台北西門町老派美式刺青店。粗黑輪廓、飽滿飽和色、經得起時間考驗的經典 Flash 圖稿與客製設計。預約制為主，週六不定時開放 Walk-in。",
+  "location": "台北市萬華區武昌街二段巷弄（西門站 6 號出口步行 5 分鐘）",
+  "hours": "週二至週日 13:00 – 22:00｜週一公休",
+  "booking_note": "全店採預約制，偶爾開放現場 Flash。填完表單後，一鍵複製預約訊息並私訊 IG 或 LINE 官方帳號，我們會在 24 小時內回覆報價與檔期。",
+  "social": {
+    "instagram_handle": "@ironanchor.tattoo",
+    "instagram_url": "https://www.instagram.com/ironanchor.tattoo/",
+    "line_id": "@ironanchor",
+    "line_url": "https://line.me/R/ti/p/@ironanchor",
+    "email": "parlor@ironanchor.example"
+  },
+  "philosophy": [
+    {
+      "num": "01",
+      "title": "BOLD LINES",
+      "body": "俐落紮實的粗黑輪廓（Bold Lines），確保圖案在五年、十年甚至二十年後依舊清晰有力。"
+    },
+    {
+      "num": "02",
+      "title": "SOLID COLOR",
+      "body": "紅、黃、藍、綠老派高對比色盤與厚實黑灰漸層，絕不做糊成一團的過時色塊。"
+    },
+    {
+      "num": "03",
+      "title": "CLEAN PARLOR",
+      "body": "醫療級高壓消毒與全套一次性拋棄式針具，像家一樣自在、像醫院一樣衛生。"
+    }
+  ],
+  "booking_rules": [
+    "須年滿 18 歲並出示附照片有效證件，未成年恕不接受預約。",
+    "所有 Flash 認領圖皆為一圖一客（除非特別標註經典重複款），預訂保留須於 48 小時內付訂金。",
+    "如需改期請至少提前 5 天告知；臨時取消或未到場恕不退還訂金。",
+    "蟹足腫體質、孕婦、近期飲酒或皮膚發炎狀況，請於諮詢時務必主動告知。"
+  ],
+  "filters": {
+    "styles": ["Old School", "Neo-Traditional", "美式黑灰", "Chicano / 線條"],
+    "placements": ["上臂", "小臂", "腿部", "背部", "胸口", "手背"],
+    "colors": ["彩色", "黑白"],
+    "statuses": ["認領圖-可認領", "認領圖-已預訂", "認領圖-已認領", "已完成作品"]
+  }
+}

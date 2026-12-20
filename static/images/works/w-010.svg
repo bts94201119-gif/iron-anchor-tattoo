@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" width="600" height="800" role="img">
+  <title>狂野虎頭</title>
+  <defs>
+    <radialGradient id="vignette" cx="50%" cy="48%" r="65%">
+      <stop offset="0%" stop-color="#FBF5E8"/>
+      <stop offset="100%" stop-color="#F2E6D0"/>
+    </radialGradient>
+    <pattern id="halftone" width="12" height="12" patternUnits="userSpaceOnUse">
+      <circle cx="6" cy="6" r="1.1" fill="#11100F" fill-opacity="0.06"/>
+    </pattern>
+  </defs>
+  <rect width="600" height="800" fill="url(#vignette)"/>
+  <rect width="600" height="800" fill="url(#halftone)"/>
+  
+  <polygon points="385.0,355.0 540.0,355.0 536.9,393.6 383.9,368.7" fill="#C82D26" fill-opacity="0.22"/>
+  <polygon points="376.6,391.9 516.2,459.1 496.7,492.6 369.7,403.7" fill="#C82D26" fill-opacity="0.22"/>
+  <polygon points="353.0,421.5 449.6,542.6 417.5,564.3 341.6,429.1" fill="#C82D26" fill-opacity="0.22"/>
+  <polygon points="318.9,437.9 353.4,589.0 315.1,594.5 305.3,439.8" fill="#C82D26" fill-opacity="0.22"/>
+  <polygon points="281.1,437.9 246.6,589.0 209.7,577.3 268.0,433.7" fill="#C82D26" fill-opacity="0.22"/>
+  <polygon points="247.0,421.5 150.4,542.6 122.1,516.1 237.0,412.1" fill="#C82D26" fill-opacity="0.22"/>
+  <polygon points="223.4,391.9 83.8,459.1 69.8,423.0 218.5,379.1" fill="#C82D26" fill-opacity="0.22"/>
+  <polygon points="215.0,355.0 60.0,355.0 63.1,316.4 216.1,341.3" fill="#C82D26" fill-opacity="0.22"/>
+  <polygon points="223.4,318.1 83.8,250.9 103.3,217.4 230.3,306.3" fill="#C82D26" fill-opacity="0.22"/>
+  <polygon points="247.0,288.5 150.4,167.4 182.5,145.7 258.4,280.9" fill="#C82D26" fill-opacity="0.22"/>
+  <polygon points="281.1,272.1 246.6,121.0 284.9,115.5 294.7,270.2" fill="#C82D26" fill-opacity="0.22"/>
+  <polygon points="318.9,272.1 353.4,121.0 390.3,132.7 332.0,276.3" fill="#C82D26" fill-opacity="0.22"/>
+  <polygon points="353.0,288.5 449.6,167.4 477.9,193.9 363.0,297.9" fill="#C82D26" fill-opacity="0.22"/>
+  <polygon points="376.6,318.1 516.2,250.9 530.2,287.0 381.5,330.9" fill="#C82D26" fill-opacity="0.22"/>
+  <g transform="translate(300,360)">
+    <polygon points="-105,-90 -130,-168 -50,-128" fill="#D99B26" stroke="#11100F" stroke-width="6"/>
+    <polygon points="105,-90 130,-168 50,-128" fill="#D99B26" stroke="#11100F" stroke-width="6"/>
+    <path d="M -135 -10 C -140 -128, 140 -128, 135 -10 C 140 78, 86 135, 0 135 C -86 135, -140 78, -135 -10 Z" fill="#D99B26" stroke="#11100F" stroke-width="6"/>
+    <!-- Stripes -->
+    <polygon points="-16,-116 0,-70 16,-116" fill="#11100F"/>
+    <polygon points="-132,-34 -78,-14 -128,10" fill="#11100F"/>
+    <polygon points="132,-34 78,-14 128,10" fill="#11100F"/>
+    <polygon points="-112,56 -64,46 -98,84" fill="#11100F"/>
+    <polygon points="112,56 64,46 98,84" fill="#11100F"/>
+    <!-- Eyes &amp; Roar -->
+    <polygon points="-76,-36 -28,-22 -58,0" fill="#FBF5E8" stroke="#11100F" stroke-width="4"/>
+    <polygon points="76,-36 28,-22 58,0" fill="#FBF5E8" stroke="#11100F" stroke-width="4"/>
+    <circle cx="-54" cy="-20" r="6" fill="#11100F"/>
+    <circle cx="54" cy="-20" r="6" fill="#11100F"/>
+    <polygon points="-24,14 24,14 0,40" fill="#C82D26" stroke="#11100F" stroke-width="4"/>
+    <path d="M -62 56 C -28 36, 28 36, 62 56 C 48 112, -48 112, -62 56 Z" fill="#C82D26" stroke="#11100F" stroke-width="5"/>
+    <polygon points="-40,56 -30,90 -20,56" fill="#FBF5E8" stroke="#11100F" stroke-width="3"/>
+    <polygon points="40,56 30,90 20,56" fill="#FBF5E8" stroke="#11100F" stroke-width="3"/>
+  </g>
+  
+  <g>
+    <polygon points="96.0,592.0 140.0,592.0 140.0,648.0 96.0,648.0 116.0,620" fill="#8E1E19" stroke="#11100F" stroke-width="4" stroke-linejoin="round"/>
+    <polygon points="504.0,592.0 460.0,592.0 460.0,648.0 504.0,648.0 484.0,620" fill="#8E1E19" stroke="#11100F" stroke-width="4" stroke-linejoin="round"/>
+    <rect x="130.0" y="582.0" width="340" height="56" fill="#11100F" stroke="#11100F" stroke-width="4.5"/>
+    <text x="300" y="619" text-anchor="middle" font-family="Impact, Arial Black, sans-serif" font-size="29" fill="#D99B26" letter-spacing="4">FIERCE</text>
+  </g>
+  
+  <rect x="18" y="18" width="564" height="764" fill="none" stroke="#11100F" stroke-width="5"/>
+  <rect x="28" y="28" width="544" height="744" fill="none" stroke="#C82D26" stroke-width="2"/>
+  <polygon points="44,44 50,56 62,56 52,64 56,76 44,68 32,76 36,64 26,56 38,56" fill="#D99B26" stroke="#11100F" stroke-width="2" transform="scale(0.65) translate(22,22)"/>
+  <polygon points="44,44 50,56 62,56 52,64 56,76 44,68 32,76 36,64 26,56 38,56" fill="#D99B26" stroke="#11100F" stroke-width="2" transform="translate(524,14) scale(0.65)"/>
+  
+  <rect x="28" y="728" width="544" height="44" fill="#11100F"/>
+  <text x="44" y="755" font-family="Impact, Arial Black, sans-serif" font-size="16" fill="#D99B26" letter-spacing="2">F-010</text>
+  <text x="556" y="755" text-anchor="end" font-family="Arial Black, sans-serif" font-size="14" fill="#FBF5E8" letter-spacing="2">ROARING TIGER</text>
+</svg>

@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 750" width="600" height="750" role="img">
+  <title>KIRA 刺青師徽章</title>
+  <defs>
+    <radialGradient id="vignette" cx="50%" cy="48%" r="65%">
+      <stop offset="0%" stop-color="#FBF5E8"/>
+      <stop offset="100%" stop-color="#221F1C"/>
+    </radialGradient>
+    <pattern id="halftone" width="12" height="12" patternUnits="userSpaceOnUse">
+      <circle cx="6" cy="6" r="1.1" fill="#11100F" fill-opacity="0.06"/>
+    </pattern>
+  </defs>
+  <rect width="600" height="750" fill="url(#vignette)"/>
+  <rect width="600" height="750" fill="url(#halftone)"/>
+  
+  <rect x="0" y="0" width="600" height="750" fill="#221F1C"/>
+  <rect x="20" y="20" width="560" height="710" fill="none" stroke="#D99B26" stroke-width="4"/>
+  <rect x="30" y="30" width="540" height="690" fill="none" stroke="#FBF5E8" stroke-width="1.2" stroke-opacity="0.35"/>
+  <circle cx="300" cy="300" r="192" fill="#F2E6D0" stroke="#11100F" stroke-width="10"/>
+  <circle cx="300" cy="300" r="172" fill="none" stroke="#235B4E" stroke-width="6" stroke-dasharray="16 8"/>
+  
+  <g>
+    <circle cx="300.0" cy="250.7" r="45.8" fill="#C82D26" stroke="#11100F" stroke-width="4.5"/><circle cx="346.9" cy="284.8" r="45.8" fill="#C82D26" stroke="#11100F" stroke-width="4.5"/><circle cx="329.0" cy="339.9" r="45.8" fill="#C82D26" stroke="#11100F" stroke-width="4.5"/><circle cx="271.0" cy="339.9" r="45.8" fill="#C82D26" stroke="#11100F" stroke-width="4.5"/><circle cx="253.1" cy="284.8" r="45.8" fill="#C82D26" stroke="#11100F" stroke-width="4.5"/>
+    <circle cx="300" cy="300" r="37.0" fill="#8E1E19" stroke="#11100F" stroke-width="4"/>
+    <path d="M 275.4 300.0 C 282.4 271.8, 322.9 277.1, 319.4 307.0 C 310.6 321.1, 289.4 315.8, 291.2 300.0" fill="none" stroke="#FBF5E8" stroke-width="3" stroke-linecap="round"/>
+  </g>
+  
+  <g>
+    <polygon points="51.0,521.0 95.0,521.0 95.0,595.0 51.0,595.0 71.0,558" fill="#8E1E19" stroke="#11100F" stroke-width="4" stroke-linejoin="round"/>
+    <polygon points="549.0,521.0 505.0,521.0 505.0,595.0 549.0,595.0 529.0,558" fill="#8E1E19" stroke="#11100F" stroke-width="4" stroke-linejoin="round"/>
+    <rect x="85.0" y="511.0" width="430" height="74" fill="#235B4E" stroke="#11100F" stroke-width="4.5"/>
+    <text x="300" y="557" text-anchor="middle" font-family="Impact, Arial Black, sans-serif" font-size="38" fill="#FBF5E8" letter-spacing="4">KIRA</text>
+  </g>
+  <text x="300" y="638" text-anchor="middle" font-family="Arial Black, sans-serif" font-size="18" fill="#D99B26" letter-spacing="5">NEO-TRADITIONAL</text>
+</svg>
